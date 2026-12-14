@@ -4,6 +4,10 @@
 
 **[下载最新版本](https://github.com/tensor4627/AIMatterLab-Releases/releases/latest)**　·　[所有版本与更新记录](https://github.com/tensor4627/AIMatterLab-Releases/releases)
 
+## [工具市场 ↗](https://tensor4627.github.io/AIMatterLab-Releases/)
+
+查找科学计算工具，预览 `TOOL.md` 和示例，复制指令交给 Agent 接入。[浏览原始目录](marketplace/tools/) · [受信作者投稿指南](marketplace/README.md#投稿) · [机器可读清单](https://tensor4627.github.io/AIMatterLab-Releases/catalog.json)
+
 ## 选择一个安装包
 
 | 使用场景 | 下载文件 | 如何安装 |
@@ -19,4 +23,4 @@
 - 升级前请保留工作区和状态目录，等待作业和传输完成，再停止旧后台。更新插件后重新启动 DSH。
 - 请在登录终端中完成认证。反馈问题时请移除密码、私钥、验证码、连接地址和私人数据。
 
-本仓库只用于分发。GitHub 自动生成的 Source code 压缩包只包含本页等公开资料。软件使用条款见各版本随包声明。
+本仓库用于软件分发和工具市场。GitHub 自动生成的 Source code 压缩包只包含公开资料、工具示例和市场站点文件。请从 Releases 下载安装包。软件使用条款见各版本随包声明。

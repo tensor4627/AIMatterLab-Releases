@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="在 AIMatterLab 工具市场浏览科学计算工具手册、输入输出和示例，把需要的工具交给 Agent 接入。">
+  <title>工具市场 · AIMatterLab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./market.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="brand" href="./"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#123f42" rx="10"/><path d="M7 25 18 7 29 25 7 25 22 17" stroke="#a0f7d4" fill="none" stroke-width="1.7"/><g fill="#e4fff3"><circle cx="7" cy="25" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="29" cy="25" r="3"/></g><circle cx="22" cy="17" r="3" fill="#72e8ba"/></svg>AIMatterLab</a>
+  <div class="links"><a href="#guide" class="desktop">接入指南</a><a href="https://github.com/tensor4627/AIMatterLab-Releases/releases/latest">下载软件 ↗</a><button class="primary" id="contribute">＋ 提交工具</button></div>
+</nav></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="copy"><div class="eyebrow">AIMATTERLAB　/　TOOL LIBRARY</div>
+    <h1>工具市场</h1>
+    <p>浏览计算工具的输入、输出和用法，选好后交给 Agent 接入。</p>
+    <label class="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" id="query" maxlength="200" placeholder="搜索工具名、用途、文件格式或作者" aria-label="搜索工具"><kbd>/</kbd></label></div>
+    <svg class="crystal" viewBox="0 0 420 300" aria-hidden="true" id="crystal"></svg>
+  </section>
+  <section aria-label="公开工具">
+    <div class="toolbar"><div id="categories" role="group" aria-label="工具分类"></div><span id="count" role="status">读取工具中…</span></div>
+    <div id="cards"></div>
+  </section>
+  <section id="guide"><h2>如何接入</h2>
+    <div class="steps"><article><small>01</small><h3>查看手册</h3><p>核对作者、输入输出、调用命令和附件。手册中的测试由作者提供。</p></article>
+    <article><small>02</small><h3>交给 Agent</h3><p>复制接入指令，粘贴到已接入 AIMatterLab 的会话。无法联网时可附上下载的 JSON。</p></article>
+    <article><small>03</small><h3>按资源验证</h3><p>登记只写本地工具库。选择计算资源后，再按需要安装软件、绑定环境并运行测试。</p></article></div>
+  </section>
+  <footer><span>AIMatterLab · 工具市场</span><a href="./catalog.json">机器可读清单</a><a href="https://github.com/tensor4627/AIMatterLab-Releases/tree/main/marketplace">GitHub ↗</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="toolTitle">
+  <div class="bar"><strong>工具详情</strong><button class="close" aria-label="关闭详情">×</button></div>
+  <div class="inside"><div class="row"><h2 id="toolTitle"></h2><span class="version" id="version"></span></div>
+    <p id="description"></p><a id="source"></a>
+    <div id="ports"></div><div id="params"></div>
+    <div class="note" id="proof"></div>
+    <div id="files" role="group" aria-label="手册和附件"></div><pre id="document"></pre>
+    <details><summary>核对摘要与接入指令</summary><pre id="prompt"></pre></details>
+  </div>
+  <div class="bar actions"><a id="download" download>下载手册包 JSON</a><button class="primary" id="copy" disabled>复制接入指令</button></div>
+</dialog>
+<dialog id="submit" aria-labelledby="submitTitle">
+  <div class="bar"><strong id="submitTitle">提交工具</strong><button class="close" aria-label="关闭投稿">×</button></div>
+  <div class="inside"><h2>分享你的 TOOL.md</h2>
+    <p>目前接受受信 GitHub 账号的投稿。投稿内容公开，提交前请检查授权，并移除凭据、私人路径和未公开数据。</p>
+    <ol><li>准备 <code>TOOL.md</code>，可附上 <code>examples/</code> 和 <code>references/</code>。已有工具可用 <code>tool_export</code> 导出正文与附件。</li>
+    <li>受信作者可在 GitHub 上 Fork 发行仓库，将目录上传到 <code>marketplace/tools/你的账号/工具名/</code>。</li>
+    <li>向主分支提出 Pull Request。系统核对投稿身份和手册，维护者审核合入后市场更新。</li></ol>
+    <a href="https://github.com/tensor4627/AIMatterLab-Releases/blob/main/marketplace/trusted-authors.json">查看受信账号 ↗</a>　<a href="https://github.com/tensor4627/AIMatterLab-Releases/upload/main/marketplace/tools/tensor4627">所有者上传目录 ↗</a>
+  </div><div class="bar actions"><a href="https://github.com/tensor4627/AIMatterLab-Releases/tree/main/marketplace#投稿">投稿指南 ↗</a><a class="primary" href="https://github.com/tensor4627/AIMatterLab-Releases/fork">Fork 后投稿 ↗</a></div>
+</dialog>
+<div id="notice" role="status"></div>
+</body></html>

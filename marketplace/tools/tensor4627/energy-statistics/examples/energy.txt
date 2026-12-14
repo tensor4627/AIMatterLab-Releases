@@ -1,0 +1,4 @@
+# example energy values in eV
+-1
+-2
+-4
