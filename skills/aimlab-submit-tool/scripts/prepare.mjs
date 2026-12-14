@@ -15,7 +15,7 @@ function read(path, limit) {
 function clean(value) {
   if (
     typeof value !== 'string' ||
-    /\0|-----BEGIN [^\n]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_)\w{20,}/.test(value)
+    /AIM1-[\w-]{64}|\0|-----BEGIN [^\n]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_)\w{20,}/.test(value)
   )
     throw Error('Invalid text or possible credential; review locally')
   return value.replace(/^\uFEFF/, '').replaceAll('\r\n', '\n')

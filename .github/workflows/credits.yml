@@ -1,0 +1,34 @@
+name: Market submission quota
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+permissions: {}
+jobs:
+  record:
+    if: github.repository == 'tensor4627/AIMatterLab-Releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      # Never check out a contributor branch or use PR code, actions, dependencies or artifacts here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /marketplace/record.mjs
+            /marketplace/credits.mjs
+            /marketplace/policy.mjs
+            /skills/aimlab-submit-tool/scripts/codes.mjs
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Record first submissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node marketplace/record.mjs

@@ -17,7 +17,8 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { authorFor, isSlug, fileAllowed } from './policy.mjs'
+import { publishedAuthor } from './credits.mjs'
+import { isSlug, fileAllowed } from './policy.mjs'
 
 const root = import.meta.dirname
 assert.equal(process.argv.length, 4, 'Usage: node marketplace/build.mjs <MCP kit> <new output folder>')
@@ -25,6 +26,7 @@ const kit = resolve(process.argv[2])
 const out = resolve(process.argv[3])
 assert(!existsSync(out), 'Use a new output directory')
 const trust = JSON.parse(readFileSync(join(root, 'trusted-authors.json')))
+const ledger = JSON.parse(readFileSync(join(root, '../.github/market-credits.json')))
 const ordered = (dir) => readdirSync(dir).sort()
 const catalog = []
 function directory(path) {
@@ -53,7 +55,7 @@ function bundle(path) {
       assert(bytes <= 1048576 && files.length <= 128, 'Reduce document or examples')
       const text = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(entry)).replaceAll('\r\n', '\n')
       assert(
-        !/-----BEGIN [^\n]*PRIVATE KEY-----|\x00|(?:gh[pousr]_|github_pat_)\w{20,}/.test(text),
+        !/AIM1-[\w-]{64}|-----BEGIN [^\n]*PRIVATE KEY-----|\x00|(?:gh[pousr]_|github_pat_)\w{20,}/.test(text),
         'Check for non-text content or credentials',
       )
       if (relative === 'TOOL.md') content = text
@@ -111,10 +113,10 @@ try {
       assert(!tools.some((t) => t.name.startsWith('job_submit') || t.name === 'ssh_exec'))
       const source = directory(join(root, 'tools'))
       for (const login of ordered(source)) {
-        const author = authorFor(trust, login)
         const base = directory(join(source, login))
         for (const id of ordered(base)) {
           assert(isSlug(id), 'Invalid tool ID')
+          const author = publishedAuthor(trust, ledger, login, id)
           const data = bundle(directory(join(base, id)))
           const { tool, sha256, warnings } = await use('tool_inspect', data)
           assert.equal(tool.id, id, 'Directory and tool names must agree')

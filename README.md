@@ -6,7 +6,9 @@
 
 ## [工具市场 ↗](https://tensor4627.github.io/AIMatterLab-Releases/)
 
-查找科学计算工具，预览 `TOOL.md` 和示例，复制指令交给 Agent 接入。[浏览原始目录](marketplace/tools/) · [受信作者投稿指南](marketplace/README.md#投稿) · [机器可读清单](https://tensor4627.github.io/AIMatterLab-Releases/catalog.json)
+查找科学计算工具，预览 `TOOL.md` 和示例，复制指令交给 Agent 接入。[浏览原始目录](marketplace/tools/) · [投稿指南](marketplace/README.md#投稿) · [机器可读清单](https://tensor4627.github.io/AIMatterLab-Releases/catalog.json)
+
+受信作者可直接投稿，其他作者凭投稿码每码可投 5 个新工具。[投稿码用法](marketplace/README.md#投稿码) · [维护者发码](marketplace/README.md#发码与停用)
 
 无需打开网页也可以投稿。使用 [aimlab-submit-tool](skills/aimlab-submit-tool/SKILL.md) 让 Agent 整理自定义工具、检查附件并按授权提交 PR。[安装与用法](marketplace/README.md#用-agent-投稿) · [下载 Skill](https://tensor4627.github.io/AIMatterLab-Releases/aimlab-submit-tool.zip)
 

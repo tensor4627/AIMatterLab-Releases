@@ -47,6 +47,7 @@ test('reject unsafe paths, duplicates, credentials and malformed attachments bef
     [f('examples/a'), f('examples/A')],
     [{ path: 'references/key', content: '-----BEGIN PRIVATE KEY-----' }],
     [{ path: 'examples/body', content: 42 }],
+    [{ path: 'examples/pass', content: 'AIM1-' + 'x'.repeat(64) }],
     [f('examples/path'), f('examples/path/collision')],
   ]) {
     writeFileSync(join(root, 'export.json'), JSON.stringify({ content: sample, files }))

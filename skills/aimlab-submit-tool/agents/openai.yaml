@@ -1,4 +1,4 @@
 interface:
   display_name: "AIMatterLab 工具投稿"
   short_description: "把现有软件、脚本或已登记工具整理成可审阅的手册并向工具市场投稿"
-  default_prompt: "用 $aimlab-submit-tool 把我指定的工具整理为可分享的 TOOL.md，检查公开内容并按授权提交到 AIMatterLab 工具市场。"
+  default_prompt: "用 $aimlab-submit-tool 把我指定的工具整理为可分享的 TOOL.md，检查公开内容和投稿额度，按授权提交到 AIMatterLab 工具市场。"

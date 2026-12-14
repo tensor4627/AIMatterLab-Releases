@@ -1,11 +1,12 @@
 name: AIMatterLab tool market
 on:
   pull_request:
+    types: [opened, reopened, synchronize, edited]
     branches: [main]
-    paths: ['marketplace/**', 'skills/aimlab-submit-tool/**', '.github/workflows/market.yml']
+    paths: ['marketplace/**', 'skills/aimlab-submit-tool/**', '.github/workflows/market.yml', '.github/workflows/credits.yml']
   push:
     branches: [main]
-    paths: ['marketplace/**', 'skills/aimlab-submit-tool/**', '.github/workflows/market.yml']
+    paths: ['marketplace/**', 'skills/aimlab-submit-tool/**', '.github/workflows/market.yml', '.github/workflows/credits.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,9 +27,11 @@ jobs:
       - name: Check PR account and changed paths against base policy
         if: github.event_name == 'pull_request'
         run: |
-          git show HEAD^1:marketplace/policy.mjs > "$RUNNER_TEMP/policy.mjs"
-          git show HEAD^1:marketplace/authorize.mjs > "$RUNNER_TEMP/authorize.mjs"
-          node "$RUNNER_TEMP/authorize.mjs"
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base"
+          git archive HEAD^1 marketplace/policy.mjs marketplace/credits.mjs marketplace/authorize.mjs \
+            skills/aimlab-submit-tool/scripts/codes.mjs | tar -x -C "$RUNNER_TEMP/base"
+          node "$RUNNER_TEMP/base/marketplace/authorize.mjs"
       - name: Check publication identity
         if: github.event_name != 'pull_request'
         env:
@@ -37,7 +40,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" > "$RUNNER_TEMP/pulls.json"
           node marketplace/authorize.mjs "$RUNNER_TEMP/pulls.json"
       - name: Check submission boundaries
-        run: node --test marketplace/policy.test.mjs marketplace/skill.test.mjs
+        run: node --test marketplace/policy.test.mjs marketplace/skill.test.mjs marketplace/credits.test.mjs
       - name: Check the documents with the pinned public MCP release
         run: |
           set -euo pipefail
@@ -54,7 +57,7 @@ jobs:
           from zipfile import ZipFile, ZIP_DEFLATED
           root = Path('skills/aimlab-submit-tool')
           with ZipFile('_site/aimlab-submit-tool.zip', 'w', compression=ZIP_DEFLATED) as archive:
-              for file in ['SKILL.md', 'agents/openai.yaml', 'scripts/prepare.mjs', 'assets/TOOL.md']:
+              for file in ['SKILL.md', 'agents/openai.yaml', 'scripts/prepare.mjs', 'scripts/codes.mjs', 'assets/TOOL.md']:
                   path = root / file
                   if not path.is_file() or path.is_symlink():
                       raise ValueError(file)
