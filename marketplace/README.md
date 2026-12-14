@@ -13,6 +13,20 @@
 
 [清单 JSON](https://tensor4627.github.io/AIMatterLab-Releases/catalog.json) 的 file 相对市场首页解析，指向可交给 `tool_inspect` 的 JSON。sha256 为 AIMatterLab 对手册正文与有序附件计算的文档摘要。内容变更后重新获取清单，先核对变更再接入。作者身份和格式检查不能证明软件安全、数值正确或适用于某个集群。
 
+## 用 Agent 投稿
+
+[查看投稿 Skill](../skills/aimlab-submit-tool/SKILL.md) · [下载 aimlab-submit-tool.zip](https://tensor4627.github.io/AIMatterLab-Releases/aimlab-submit-tool.zip)
+
+无需打开市场网页。将压缩包中的 `aimlab-submit-tool` 整个目录安装到 Agent 的技能目录，或让支持 GitHub 安装的客户端直接读取本仓库的 `skills/aimlab-submit-tool`。例如在 Codex 中说
+
+> 请使用 $skill-installer 从 https://github.com/tensor4627/AIMatterLab-Releases/tree/main/skills/aimlab-submit-tool 安装投稿 Skill。
+
+加载后，在你的项目中说
+
+> 用 $aimlab-submit-tool 把当前脚本或我指定的本地工具整理成市场投稿。保留输入输出、参数、示例与已知限制。先给我看将公开的文件，确认后再提交 PR。
+
+只整理模板不需要受信身份。提交时 Agent 核对 GitHub 账号、受信名单和目标路径，获得公开授权后才推送并创建 PR。不会自动合入或发布。
+
 ## 投稿
 
 目前只信任仓库所有者。其他受信用户通过自己的 GitHub 账号 Fork 本仓库并创建 Pull Request，无需发行版写权限。内容会公开，请先确认有权分享，移除凭据、内部地址、绝对安装路径及未公开数据。
